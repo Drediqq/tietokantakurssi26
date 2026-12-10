@@ -1,0 +1,26 @@
+# Lisätään 2 käyttäjää
+POST (user)
+HTTP/1.1 200 OK
+{}
+POST (user toinen)
+HTTP/1.1 200 OK
+{}
+# Haetaan kaikki käyttäjät
+GET (user)x
+{"username":"joreoll","fname":"Jorma","password":"$2b$10$9wzd4wB6MgA5kCynUxbnCuhWdQzvFt3.Rrq59sQnGbPVcqYbhx.dK"}
+{"username":"masanykis","fname":"Matti","password":"$2b$10$e8rX1BoRiLO9MiZ5S2fb7ONPd.F8ITE2eeO6P4GXsX2UGI/EEguIa"}
+# Muokataan käyttäjää masanykis laitetaan uusi nimi ja salasana
+PUT (user masanykis)
+HTTP/1.1 200 OK
+{}
+# Haetaan käyttäjät salasanan päivityksen jälkeen
+GET (user salasana päivitetty)
+{"username":"joreoll","fname":"Jorma","password":"$2b$10$9wzd4wB6MgA5kCynUxbnCuhWdQzvFt3.Rrq59sQnGbPVcqYbhx.dK"}
+{"username":"masanykis","fname":"Pekka","password":"$2b$10$RCu4lBHoiUYjqTtkv09dm.AMk/jMcfrdgwv.LwM8WqKQsbmeS1Szm"}
+# Poistetaan Nykänen
+DELETE user masanykis
+HTTP/1.1 200 OK
+{}
+# Tarkistetaan lopputilanne (user)
+GET (user loppu)
+{"username":"joreoll","fname":"Jorma","password":"$2b$10$9wzd4wB6MgA5kCynUxbnCuhWdQzvFt3.Rrq59sQnGbPVcqYbhx.dK"}

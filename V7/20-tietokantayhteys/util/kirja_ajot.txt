@@ -1,0 +1,33 @@
+# Lisätään 2 kirjaa
+POST (book)
+HTTP/1.1 200 OK
+{}
+POST (book toinen)
+HTTP/1.1 200 OK
+{}
+# Hakee kaikki kirjat
+GET (book)
+{"id_book":1,"name":"Tuntematon potilas","author":"Arttu Wiskari","isbn":"99-12341234"}
+{"id_book":2,"name":"Tuntematon sotilas","author":"Väinö Linna","isbn":"99-43214321"}
+# Muokataan kirjaa, jonka id on 1
+PUT (Book)
+HTTP/1.1 200 OK
+{}
+# Haetaan kirjat uudestaan kun on muokattu ja todetaan että kirja on tosiaan muuttunut
+GET (book muokattu)
+{"id_book":1,"name":"Tunnettu sotilas","author":"Wäinö Linna","isbn":"99-444444444"}
+{"id_book":2,"name":"Tuntematon sotilas","author":"Väinö Linna","isbn":"99-43214321"}
+# Poistetaan kirja indeksistä 1
+DELETE (book 1)
+HTTP/1.1 200 OK
+{}
+# Haetaan kirjat uudestaan kun on poistettu ja todetaan että kirja on tosiaan hävinnyt
+GET (book poistettu)
+{"id_book":2,"name":"Tuntematon sotilas","author":"Väinö Linna","isbn":"99-43214321"}
+# Lisätään lainaaja
+POST (borrower)
+HTTP/1.1 200 OK
+{}
+# Haetaan kaikki lainaajat
+GET (borrower)
+{"fname":"Matti","lname":"Meikäläinen","streetaddress":"Esimerkkikatu 1","id_borrower":1}
